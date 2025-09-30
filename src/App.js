@@ -49,11 +49,9 @@ function App() {
   // Manual refresh function
   
 
-  const statusData = [
-    { name: "Confirmed", value: stats.confirmed_orders || 0 },
-    { name: "Delivered", value: stats.delivered_orders || 0 },
-    { name: "Pending", value: (stats.total_orders || 0) - ((stats.confirmed_orders || 0) + (stats.delivered_orders || 0)) },
-  ];
+const statusData = [
+  { name: "Confirmed", value: stats.confirmed_orders || 0 },
+];
 
   const revenueData = [
     { name: "Jan", revenue: 4000 },
@@ -284,14 +282,14 @@ function App() {
                             <strong>₹{order.items.reduce((sum, item) => sum + (item.price * item.quantity), 0)}</strong>
                           </td>
                           <td style={styles.td}>
-                            <span style={{
-                              ...styles.statusBadge,
-                              ...(index % 3 === 0 ? styles.statusDelivered : 
-                                  index % 3 === 1 ? styles.statusConfirmed : styles.statusPending)
-                            }}>
-                              {index % 3 === 0 ? 'Delivered' : index % 3 === 1 ? 'Confirmed' : 'Pending'}
-                            </span>
-                          </td>
+  <span style={{
+    ...styles.statusBadge,
+    ...styles.statusConfirmed
+  }}>
+    Confirmed
+  </span>
+</td>
+
                         </tr>
                       ))}
                     </tbody>
